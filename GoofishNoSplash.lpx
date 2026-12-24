@@ -1,0 +1,41 @@
+#!name=闲鱼去开屏广告
+#!desc=以去开屏广告为主：拦截闲鱼开屏/异步开屏/ADX竞价接口与广告调度分发，附带拦截广告曝光埋点和消息页推广推荐。克制设计：只拦广告专用接口与广告SDK域名，不整域拦截阿里系域名，不碰交易、聊天、支付、搜索与商品信息流接口。需开启MITM并信任证书。安装后建议卸载重装闲鱼或清除其缓存再打开，否则已缓存的开屏素材仍会显示。参考公开项目 IU19930516YPF/Loon-AdBlock（MIT）、TomCatXue/MyCookieCenter、Hey-sayiwanna/Surge-Modules（仅参考接口思路）自行编写。
+#!author=muse（参考 IU19930516YPF/Loon-AdBlock MIT 许可等公开来源）
+#!homepage=https://github.com/23extra/loon-plugins
+#!icon=https://raw.githubusercontent.com/ishowshu/loon/main/icon/goofish.png
+#!tag=闲鱼去开屏广告
+#!date=2026-12-25
+#!loon_version=3.2.1
+
+[Rule]
+# 闲鱼域名阻断 QUIC，迫使走 HTTPS 以便 MITM 重写生效（不影响正常请求，客户端会自动降级）
+AND,((DOMAIN-SUFFIX,goofish.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+# AMDC 广告调度分发：仅限闲鱼 UA 的 mobileDispatch，不误伤其他阿里系 App
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+# 闲鱼专属 AMDC 调度域名
+DOMAIN,amdc.m.goofish.com,REJECT
+# 优酷广告投放（开屏素材常经此下发）
+DOMAIN-SUFFIX,iyes.youku.com,REJECT
+# 第三方广告 SDK：倍孜 BeiZi / AdPlus
+DOMAIN-SUFFIX,ad-scope.com.cn,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+# OneDJX 激励短剧广告 SDK
+DOMAIN,ssp.iytcdn.com,REJECT
+DOMAIN,pre-ssp.iytcdn.com,REJECT
+# 阿里妈妈 Tanx 广告投放/点击子域（仅广告专用子域，不整域拦截 tanx.com）
+DOMAIN,df.tanx.com,REJECT
+DOMAIN,ifs.tanx.com,REJECT
+DOMAIN,click.tanx.com,REJECT
+
+[Rewrite]
+# 开屏广告 + 异步开屏 + ADX 竞价 + 游戏激励广告接口（核心）
+^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.(?:splash\.ads|splash\.async\.ads|adx\.bid|game\.iaa\.ads)(?:\/|$) reject-dict
+# 广告曝光/点击埋点回传
+^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.ad\.(?:expose|click)(?:\/|$) reject-dict
+# 消息页「感兴趣推荐」推广位（整接口均为推荐推广，拦截不影响聊天）
+^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend(?:\/|$) reject-dict
+# 消息页顶部横幅资源
+^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemessage\.user\.query\.top\.resource(?:\/|$) reject-dict
+
+[MitM]
+hostname = acs.m.goofish.com, g-acs.m.goofish.com
