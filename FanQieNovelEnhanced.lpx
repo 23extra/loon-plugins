@@ -1,39 +1,219 @@
-#!name=番茄小说去广告·干净版
-#!desc=只拦广告SDK（穿山甲/优量汇/快手/拼多多），不碰snssdk/ecom/zijieapi等抖音共用域名。激励视频/金币任务可能受影响。
-#!author=muse
-#!homepage=https://github.com/23extra/loon-plugins
+#!name=番茄小说去广告·加强版
+
+#!desc=覆盖开屏、阅读页底部横幅、章末、听书插播与弹窗/悬浮广告：拦截穿山甲等广告 SDK 域名与广告素材接口。建议安装后卸载重装番茄小说或清除其缓存再打开，否则已缓存的开屏/活动广告仍会显示。注意：激励视频与金币任务广告同属穿山甲下发，可能一并被拦，金币获取可能受影响；规则对全机生效，其他字节系 App 的广告接口也会被拦。基于 zqzess/honue 公开版（GPL-3.0）增强。
+
+#!author=基于 zqzess/honue（GPL-3.0），由 Roman 增强
+
+#!homepage=https://github.com/honue/rules
+
+#!icon=https://raw.githubusercontent.com/honue/rules/master/img/fqnovel.png
+
 
 [Rule]
-# 穿山甲/Pangle 广告 SDK
+
+# ===== 加强版新增：穿山甲广告 SDK 域名（开屏/横幅/章末/激励视频均由此下发）=====
+
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+
 DOMAIN-KEYWORD,pangolin-sdk,REJECT
-# 广告素材签名主机
+
+# 广告素材签名主机，如 p6-ad-sign.byteimg.com（不整域拦 byteimg 图片 CDN）
+
 DOMAIN-KEYWORD,ad-sign,REJECT
-# 聚合广告平台
+
+# 聚合广告平台：腾讯优量汇、快手联盟、拼多多广告
+
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
+
 DOMAIN-SUFFIX,adukwai.com,REJECT
+
 DOMAIN,adim.pinduoduo.com,REJECT
 
-# 番茄广告投放精确主机（不整域拦snssdk，避免误杀抖音）
-DOMAIN,is.snssdk.com,REJECT
-DOMAIN,i.snssdk.com,REJECT
-DOMAIN,i-lq.snssdk.com,REJECT
-DOMAIN,mcs.snssdk.com,REJECT
-DOMAIN,gurd.snssdk.com,REJECT
-DOMAIN,ichannel.snssdk.com,REJECT
+# 字节日志上报（广告曝光/点击回传）
 
-DOMAIN,effect.snssdk.com,REJECT
+DOMAIN,log.snssdk.com,REJECT
+
+# ===== 以下为旧版规则（zqzess/honue），个别过宽规则已调整，见文件末尾说明 =====
+
+DOMAIN,i.snssdk.com,REJECT
+
+DOMAIN,i-lq.snssdk.com,REJECT
+
+DOMAIN,dig.bdurl.net,REJECT
+
+DOMAIN-KEYWORD,zijieapi,REJECT
+
+DOMAIN,activity-ag.awemeughun.com,REJECT
+
+
+DOMAIN,mcs.snssdk.com,REJECT
+
+DOMAIN,tnc3-alisc1.snssdk.com,REJECT
+
 DOMAIN,security-lq.snssdk.com,REJECT
+
+DOMAIN,tnc3-aliec2.snssdk.com,REJECT
+
+DOMAIN,is.snssdk.com,REJECT
+
+
+DOMAIN,v6-novelapp.ixigua.com,REJECT
+
 DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
+
 DOMAIN-SUFFIX,default.ixigua.com,REJECT
 
-# 抖音直播广告通道（主人2026-12-25确认拦截，接受影响抖音直播间）
-DOMAIN,aweme.snssdk.com,REJECT
-DOMAIN-SUFFIX,aweme.snssdk.com,REJECT
+DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
+
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+
+DOMAIN,api.iegadp.qq.com,REJECT
+
+DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+
+
+DOMAIN-SUFFIX,byteorge.com,REJECT
+
+DOMAIN-SUFFIX,bytegoofy.com,REJECT
+
+
+IP-CIDR,49.71.37.101/32,REJECT,no-resolve
+
+IP-CIDR,117.71.105.23/32,REJECT,no-resolve
+
+IP-CIDR,218.94.207.205/32,REJECT,no-resolve
+
+IP-CIDR,117.92.229.188/32,REJECT,no-resolve
+
+IP-CIDR,101.36.166.16/32,REJECT,no-resolve
+
+IP-CIDR,180.96.2.114/32,REJECT,no-resolve
+
+
+# rule 增加部分
+
+URL-REGEX,^https?:\/\/.*(pull-flv)+.*\.douyincdn\.com\/stage\/stream(\/.+)?,REJECT
+
+URL-REGEX,^https?:\/\/.*(webcast)+.*\.douyinpic\.com(\/.+)?,REJECT
+
+URL-REGEX,^https?:\/\/.*(ad-sign)+.*\.byteimg\.com(\/.+)?,REJECT
+
+URL-REGEX,^https?:\/\/.*(webcast)+.*\.douyinstatic\.com(\/.+)?,REJECT
+
+URL-REGEX,^https?:\/\/.*(aio)+.*\.ecombdimg\.com(\/.+)?,REJECT
+
+
+DOMAIN-SUFFIX,ecombdapi.com,REJECT
+
+DOMAIN-SUFFIX,ecombdimg.com,REJECT
+
+DOMAIN,vas-lf-x.snssdk.com,REJECT
+
+
+# 好像会影响听书，保持注释
+
+# USER-AGENT,ttplayer*,REJECT
+
+
+# ip待定不清楚是获取章节还是广告后期看看要不要屏蔽ip段（旧版保留）
+
+IP-CIDR,117.167.107.56/32,REJECT,no-resolve
+
+IP-CIDR,117.167.107.54/32,REJECT,no-resolve
+
+IP-CIDR,117.167.111.191/32,REJECT,no-resolve
+
+IP-CIDR,117.169.97.216/32,REJECT,no-resolve
+
+IP-CIDR,117.169.106.240/32,REJECT,no-resolve
+
+IP-CIDR,117.169.114.254/32,REJECT,no-resolve
+
+IP-CIDR,120.232.220.219/32,REJECT,no-resolve
+
+IP-CIDR,120.233.202.25/32,REJECT,no-resolve
+
+IP-CIDR,120.233.80.195/32,REJECT,no-resolve
+
 
 [URL Rewrite]
+
+# ===== 加强版新增重写 =====
+
+# 穿山甲全部广告接口（域名规则之外的兜底，含 dsp 变体）
+
 ^https?:\/\/.+\.pangolin-(sdk|dsp)-toutiao\.com\/.* _ reject
 
+# ad-sign 广告素材主机
+
+^https?:\/\/p\d+-ad-sign\.byteimg\.com\/.* _ reject
+
+# 开屏广告素材（pstatp/byteimg 上带 splash/launch-ad 的路径，精确到广告路径不误杀图片 CDN）
+
+^https?:\/\/.+\.(pstatp|byteimg)\.com\/.*(splash|launch[_-]?ad).* _ reject
+
+# snssdk 广告接口（比旧版 /api/ad/ 更宽一档，仍限定 /ad/ 路径段）
+
+^https?:\/\/.+\.snssdk\.com\/.*\/ad\/.* _ reject
+
+# ===== 以下为旧版重写 =====
+
+# 番茄小说去章末广告
+
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
+
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 _ reject
+
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ _ reject
+
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ _ reject
+
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer _ reject
+
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package _ reject
+
+^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg _ reject
+
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad _ reject
+
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
+
+^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 _ reject
+
+^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ _ reject
+
+^http:\/\/.+\.byteimg\.com\/ad-app-package _ reject
+
+^http:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
+
+^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ _ reject
+
+
+# rewrite 增加部分
+
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ _ reject
+
+^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
+
+^https?:\/\/v(\d)+-novelapp\.fqnovelvod\.com\/.+\/video\/.+ _ reject
+
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-site-adstyle-public\/.+ _ reject
+
+
 [MITM]
-hostname = *.pangolin-sdk-toutiao.com, *.pangolin-dsp-toutiao.com
+
+# 加强版修正：旧版重写指向 *.snssdk.com 与 *.byteimg.com 路径，但 MITM 列表里没有这两个主机，
+# 对应重写实际无法解密生效，现补上；同时去掉旧版无顶级域的无效条目。
+hostname = *.pangolin-sdk-toutiao.com, *.pangolin-dsp-toutiao.com, *.pstatp.com, *.pglstatp-toutiao.com, *.snssdk.com, *.byteimg.com, gurd.snssdk.com, adim.pinduoduo.com, *novelapp.fqnovelvod.com
+
+# ===== 相对旧版的删改说明 =====
+# 1. 删除 DOMAIN-SUFFIX,bytedance.com：整域过宽，会误杀字节官网/帮助/账号相关页面，
+#    广告下发并不走该域，删除不影响去广告。
+# 2. DOMAIN,*novelapp.ixigua.com 与 DOMAIN,*default.ixigua.com 改为 DOMAIN-SUFFIX 形式，
+#    DOMAIN 类型带通配符语义不可靠，后缀匹配才是原意。
+# 3. 删除重复的一条 IP-CIDR,117.167.107.56/32。
+# 4. MITM 列表清理无效条目并补齐重写实际需要的主机（见上）。
