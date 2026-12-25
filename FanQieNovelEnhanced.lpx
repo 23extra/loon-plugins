@@ -94,20 +94,14 @@ IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 
 # rule 增加部分
 
-URL-REGEX,^https?:\/\/.*(pull-flv)+.*\.douyincdn\.com\/stage\/stream(\/.+)?,REJECT
 
-URL-REGEX,^https?:\/\/.*(webcast)+.*\.douyinpic\.com(\/.+)?,REJECT
 
 URL-REGEX,^https?:\/\/.*(ad-sign)+.*\.byteimg\.com(\/.+)?,REJECT
 
-URL-REGEX,^https?:\/\/.*(webcast)+.*\.douyinstatic\.com(\/.+)?,REJECT
-
-URL-REGEX,^https?:\/\/.*(aio)+.*\.ecombdimg\.com(\/.+)?,REJECT
 
 
-DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
-DOMAIN-SUFFIX,ecombdimg.com,REJECT
+
 
 DOMAIN,vas-lf-x.snssdk.com,REJECT
 
