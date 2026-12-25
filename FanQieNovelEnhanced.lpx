@@ -28,6 +28,10 @@ DOMAIN,security-lq.snssdk.com,REJECT
 DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
 DOMAIN-SUFFIX,default.ixigua.com,REJECT
 
+# 抖音直播广告通道（主人2026-12-25确认拦截，接受影响抖音直播间）
+DOMAIN,aweme.snssdk.com,REJECT
+DOMAIN-SUFFIX,aweme.snssdk.com,REJECT
+
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-(sdk|dsp)-toutiao\.com\/.* _ reject
 
