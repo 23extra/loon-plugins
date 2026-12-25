@@ -23,6 +23,11 @@ DOMAIN,mcs.snssdk.com,REJECT
 DOMAIN,gurd.snssdk.com,REJECT
 DOMAIN,ichannel.snssdk.com,REJECT
 
+DOMAIN,effect.snssdk.com,REJECT
+DOMAIN,security-lq.snssdk.com,REJECT
+DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
+DOMAIN-SUFFIX,default.ixigua.com,REJECT
+
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-(sdk|dsp)-toutiao\.com\/.* _ reject
 
