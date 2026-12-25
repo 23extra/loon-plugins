@@ -15,6 +15,14 @@ DOMAIN-SUFFIX,gdt.qq.com,REJECT
 DOMAIN-SUFFIX,adukwai.com,REJECT
 DOMAIN,adim.pinduoduo.com,REJECT
 
+# 番茄广告投放精确主机（不整域拦snssdk，避免误杀抖音）
+DOMAIN,is.snssdk.com,REJECT
+DOMAIN,i.snssdk.com,REJECT
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+DOMAIN,gurd.snssdk.com,REJECT
+DOMAIN,ichannel.snssdk.com,REJECT
+
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-(sdk|dsp)-toutiao\.com\/.* _ reject
 
