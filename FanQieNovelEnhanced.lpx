@@ -37,13 +37,11 @@ DOMAIN,log.snssdk.com,REJECT
 
 # ===== 以下为旧版规则（zqzess/honue），个别过宽规则已调整，见文件末尾说明 =====
 
-DOMAIN,i.snssdk.com,REJECT
 
 DOMAIN,i-lq.snssdk.com,REJECT
 
 DOMAIN,dig.bdurl.net,REJECT
 
-DOMAIN-KEYWORD,zijieapi,REJECT
 
 DOMAIN,activity-ag.awemeughun.com,REJECT
 
@@ -208,7 +206,7 @@ IP-CIDR,120.233.80.195/32,REJECT,no-resolve
 
 # 加强版修正：旧版重写指向 *.snssdk.com 与 *.byteimg.com 路径，但 MITM 列表里没有这两个主机，
 # 对应重写实际无法解密生效，现补上；同时去掉旧版无顶级域的无效条目。
-hostname = *.pangolin-sdk-toutiao.com, *.pangolin-dsp-toutiao.com, *.pstatp.com, *.pglstatp-toutiao.com, *.snssdk.com, *.byteimg.com, gurd.snssdk.com, adim.pinduoduo.com, *novelapp.fqnovelvod.com
+hostname = *.pangolin-sdk-toutiao.com, *.pangolin-dsp-toutiao.com, *.pglstatp-toutiao.com, gurd.snssdk.com, adim.pinduoduo.com, *novelapp.fqnovelvod.com
 
 # ===== 相对旧版的删改说明 =====
 # 1. 删除 DOMAIN-SUFFIX,bytedance.com：整域过宽，会误杀字节官网/帮助/账号相关页面，
